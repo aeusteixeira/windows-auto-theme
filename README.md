@@ -10,23 +10,35 @@ O Windows 10/11 deixa você trocar de tema na mão, mas — ao contrário do And
 
 ## Instalação
 
+1. Baixe o `.zip` da [última release](https://github.com/aeusteixeira/windows-auto-theme/releases/latest) e extraia numa pasta que você não vá apagar (ex.: `C:\Ferramentas\windows-auto-theme`).
+2. Abra o `config.json` e coloque a sua cidade — há uma [tabela de coordenadas](#configuração) abaixo.
+3. Duplo clique em **`instalar.bat`**.
+
+Pronto. Não fica nada aberto e não aparece nada na bandeja: quem cuida da troca é o Agendador de Tarefas do Windows.
+
+Para remover, duplo clique em **`desinstalar.bat`** (o tema atual é mantido).
+
+> A pasta precisa continuar onde está — a tarefa aponta para esse caminho. Se você mover, rode o `instalar.bat` de novo no novo local.
+
+<details>
+<summary>Prefere linha de comando?</summary>
+
 ```powershell
-git clone https://github.com/<voce>/windows-auto-theme.git
+git clone https://github.com/aeusteixeira/windows-auto-theme.git
 cd windows-auto-theme
+# edite o config.json
+powershell -ExecutionPolicy Bypass -File .\auto-theme.ps1 -Install
 ```
-
-Edite o `config.json` com a sua localização e rode:
-
-```powershell
-.\auto-theme.ps1 -Install
-```
-
-Pronto. A tarefa `WindowsAutoTheme` passa a rodar no logon e a cada 10 minutos.
-
-> Se o PowerShell bloquear a execução, use
-> `powershell -ExecutionPolicy Bypass -File .\auto-theme.ps1 -Install`
+</details>
 
 ## Uso
+
+| Arquivo | O que faz |
+|---|---|
+| `instalar.bat` | Instala a tarefa agendada (duplo clique) |
+| `desinstalar.bat` | Remove a tarefa (o tema atual é mantido) |
+
+Ou direto pelo script:
 
 | Comando | O que faz |
 |---|---|

@@ -236,7 +236,11 @@ function Invoke-Status {
     $task = Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     if ($task) {
         $info = Get-ScheduledTaskInfo -TaskName $TaskName
-        Write-Host "  tarefa ........... instalada ($($task.State)), ultima execucao $($info.LastRunTime.ToString('dd/MM HH:mm'))"
+        # o agendador usa 30/11/1999 como sentinela de "nunca executou"
+        $last = if ($info.LastRunTime -and $info.LastRunTime.Year -gt 2000) {
+            $info.LastRunTime.ToString('dd/MM HH:mm')
+        } else { 'ainda nao rodou' }
+        Write-Host "  tarefa ........... instalada ($($task.State)), ultima execucao $last"
     } else {
         Write-Host "  tarefa ........... NAO instalada  (rode: .\auto-theme.ps1 -Install)"
     }

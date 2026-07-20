@@ -1,0 +1,11 @@
+﻿{
+  "city": "Sao Paulo",
+  "lat": -23.5505,
+  "lon": -46.6333,
+
+  "enabled": true,
+  "includeTaskbar": true,
+
+  "sunriseOffsetMin": 0,
+  "sunsetOffsetMin": 0
+}
